@@ -16,7 +16,7 @@ class EditInSiteTreeButtonMaker extends Extension
 
     public function updateFormActions(FieldList $fields)
     {
-        if ($this->isSiteTreeRecord()) {
+        if ($this->isSiteTreeRecord() && $fields->fieldByName('MajorActions')) {
             $record = $this->getOwner()->getRecord();
             $phrase = _t(self::class . '.EditInSiteTree', '⇱ Edit in SiteTree');
             $fields->fieldByName('MajorActions')->unshift(
