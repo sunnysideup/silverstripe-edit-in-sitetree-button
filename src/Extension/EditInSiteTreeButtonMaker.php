@@ -4,7 +4,6 @@ namespace Sunnysideup\EditeInSiteTreeButton\Extension;
 
 use SilverStripe\CMS\Model\SiteTree;
 use SilverStripe\Forms\FieldList;
-use SilverStripe\Forms\FormAction;
 use SilverStripe\Forms\LiteralField;
 
 
@@ -12,16 +11,14 @@ use SilverStripe\Core\Convert;
 
 use SilverStripe\Core\Extension;
 
-use SilverStripe\ORM\FieldType\DBField;
-
 class EditInSiteTreeButtonMaker extends Extension
 {
 
     public function updateFormActions(FieldList $fields)
     {
-        if ($this->isSiteTreeRecord()) {
+        if ($this->isSiteTreeRecord() && $fields->fieldByName('MajorActions')) {
             $record = $this->getOwner()->getRecord();
-            $phrase = _t(__CLASS__ . '.EditInSiteTree', '⇱ Edit in SiteTree');
+            $phrase = _t(self::class . '.EditInSiteTree', '⇱ Edit in SiteTree');
             $fields->fieldByName('MajorActions')->unshift(
                 LiteralField::create(
                     'EditInSiteTreeButton',
@@ -34,7 +31,7 @@ class EditInSiteTreeButtonMaker extends Extension
     protected function isSiteTreeRecord() : bool
     {
         $record = $this->getOwner()->getRecord();
-        return $record and $record instanceof SiteTree ? true : false;
+        return $record && $record instanceof SiteTree;
     }
 
 
