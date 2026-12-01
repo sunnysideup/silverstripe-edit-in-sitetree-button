@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\EditeInSiteTreeButton\Extension;
 
+use SilverStripe\Forms\FormField;
 use SilverStripe\CMS\Model\SiteTree;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\LiteralField;
@@ -16,7 +17,7 @@ class EditInSiteTreeButtonMaker extends Extension
 
     public function updateFormActions(FieldList $fields)
     {
-        if ($this->isSiteTreeRecord() && $fields->fieldByName('MajorActions')) {
+        if ($this->isSiteTreeRecord() && $fields->fieldByName('MajorActions') instanceof FormField) {
             $record = $this->getOwner()->getRecord();
             $phrase = _t(self::class . '.EditInSiteTree', '⇱ Edit in SiteTree');
             $fields->fieldByName('MajorActions')->unshift(
