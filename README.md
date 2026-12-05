@@ -8,13 +8,9 @@
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/edit-in-sitetree-button/d/monthly)](https://packagist.org/packages/sunnysideup/edit-in-sitetree-button)
 
 
-## Documentation
+## TL;DR
 
-
-
- * [Developer Docs](docs/en/INDEX.md)
- * [User Guide](docs/en/userguide.md)
- * [API Docs](http://docs.ssmods.com/sunnysideup/edit-in-sitetree-button/classes.xhtml)
+You dont need to do anything special to install this.
 
 
 ## Requirements
